@@ -1,0 +1,66 @@
+cabal-version:       2.2
+name:                cas
+version:             0.1.0.0
+synopsis:            A Haskell CAS 
+description:         |
+  A haskell-based CAS for differenciation, integration and simplifications. 
+license:             BSD-3-Clause
+license-file:        LICENSE
+author:              Anubhav Lamsal
+maintainer:          333anubhav@gmail.com
+copyright:           2025 Anubhav Lamsal
+category:            Simulation
+build-type:          Simple
+
+library
+  hs-source-dirs:
+    src
+  exposed-modules:
+    AST
+    , Parser
+    , PrettyPrinter
+    , Simplify
+    , Differentiate
+    , Integrate.Integrate
+    , Integrate.Exponential
+    , Integrate.Logarithmic
+    , Integrate.Polynomial
+    , Integrate.Rational
+    , Integrate.Trigonometric
+    , SolveSystem
+  build-depends:
+      base       >= 4.7 && < 5
+    , containers >= 0.6 && < 1
+    , linear       >= 1.22  && < 1.24
+    , dimensional  >= 1.6   && < 1.7
+    , parsec >=3.1 && <4
+    , QuickCheck          >=2.14 && <3 
+  default-language:
+    Haskell2010
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Widentities
+    -Wincomplete-record-updates
+    -Wincomplete-uni-patterns
+    -Wmissing-export-lists
+    -Wmissing-home-modules
+    -Wpartial-fields
+    -Wredundant-constraints
+
+executable cas
+  hs-source-dirs:
+    examples
+  main-is:
+    diff.hs
+  build-depends:
+      base       >= 4.7 && < 5
+    , containers >= 0.6 && < 1
+    , cas
+    , linear       >= 1.22  && < 1.24
+    , dimensional  >= 1.6   && < 1.7
+
+  default-language:
+    Haskell2010
+  ghc-options:
+    -Wall
